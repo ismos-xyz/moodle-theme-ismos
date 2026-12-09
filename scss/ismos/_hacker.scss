@@ -178,6 +178,33 @@ $ismos-state-cell-list: '[class*="overridden"]', '[class*="excluded"]', '[class*
             background-color: var(--ismos-overlay-bg);
         }
     }
+
+    // Moodle 5.3 course page: the section box is Bootstrap white and its activity area grey 100, fixed light greys
+    // the tokens do not reach (the activity cards themselves follow --mds-bg-surface-subtle, see _tokens.scss).
+    // Box on the surface, activity area raised, as light mode has it on white and grey. Hidden and orphaned
+    // sections keep their raised box (_course.scss). Moodle 5.1 paints neither, so nothing changes there.
+    .course-section .section-item {
+        background-color: var(--ismos-surface);
+    }
+
+    .course-section .section-item .section-content-inner {
+        background-color: var(--ismos-surface-raised);
+        border-top-color: var(--ismos-hairline);
+    }
+
+    // YUI dialogues ("Add restriction...", and other older dialogues): Boost paints the box white (a fixed $white up
+    // to 5.1, the design system's default surface from 5.3), and 5.3 lets the header inherit the text colour, so on
+    // 5.3 the whole dialogue reads white on white. The box is an overlay, like modals and menus.
+    .moodle-dialogue-base .moodle-dialogue-wrap {
+        background-color: var(--ismos-overlay-bg);
+        border-color: var(--ismos-overlay-edge);
+        color: var(--ismos-text);
+
+        .moodle-dialogue-hd {
+            border-bottom-color: var(--ismos-hairline);
+            color: var(--ismos-text-heading);
+        }
+    }
 }
 
 .ismos-mode-dark {

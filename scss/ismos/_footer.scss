@@ -2,6 +2,9 @@
 // #page is padded and offset by the drawers, so the band is painted past the box with a huge spread shadow and
 // clipped to the box vertically. Shadows add no scrollable overflow, so there is no horizontal scroll. The
 // second shadow is the 1 px Logwood 700 hairline above the band. Content stays on the column below.
+// Moodle 5.3 anchors the course index and block drawers beside the content column (fixed, z-index 2) instead of
+// beside the page, so they reach over the footer's wider column; the footer sits just above them. On 5.1 the drawers
+// are at z-index 1015 and stay on top, as before.
 #page-footer.ismos-footer {
     background-color: var(--ismos-ink);
     box-shadow: 0 0 0 100vmax var(--ismos-ink), 0 -1px 0 100vmax var(--ismos-logwood-700);
@@ -9,6 +12,8 @@
     color: var(--ismos-paper);
     margin-block-start: 48px;
     padding-block: 32px;
+    position: relative;
+    z-index: 3;
 
     a,
     a:hover {
