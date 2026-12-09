@@ -23,6 +23,31 @@
     border-top-color: var(--ismos-hairline);
 }
 
+// "Collapse all" / "Expand all": Moodle 5.3 moved the toggle above the sections (a button in grey 600) and added one
+// at the top of the course index (grey 700). Fixed greys, 4.4:1 and 2.6:1 on the Ink ground. Muted text in both
+// modes. Moodle 5.1 has neither (its toggle is a link inside the first section).
+button.section-collapsemenu,
+.courseindex-collapsemenu {
+    color: var(--ismos-text-muted);
+}
+
+// Activity names: Moodle 5.3 fixes them to grey 700 and their link to grey 900, which do not follow the mode and
+// vanish on the dark activity card. Moodle 5.1 left them in the text and link colours (hover and focus in the link
+// hover colour); keep that. Hidden activities keep 5.3's muted colour.
+.activity-item:not(.hiddenactivity) .activity-name-area .activityname {
+    color: var(--ismos-text);
+
+    .aalink {
+        color: var(--ismos-link);
+
+        &:hover,
+        &:focus,
+        &.focus {
+            color: var(--ismos-link-hover);
+        }
+    }
+}
+
 // Every other Boost course divider and edge that bakes in the grey $border-color.
 .max-section-alert,
 .course-section .section-summary-activities + .section,

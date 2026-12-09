@@ -231,6 +231,23 @@
     --bs-link-color-rgb: var(--ismos-link-rgb);
     --bs-link-hover-color: var(--ismos-link-hover);
     --bs-link-hover-color-rgb: var(--ismos-link-hover-rgb);
+    // Moodle 5.3 design system tokens (course activity cards, nav pills, YUI dialogues). Boost re-points them only
+    // in its own dark mode ([data-bs-theme="dark"]), which ismos does not use, so their light values would show on
+    // the Ink ground. The neutral ones follow the Hacker tokens. Moodle 5.1 has no --mds-* tokens.
+    --mds-bg-surface-default: var(--ismos-surface);
+    --mds-bg-surface-subtle: var(--ismos-surface-raised);
+    --mds-bg-surface-strong: var(--ismos-surface-raised);
+    --mds-bg-nav-pill-hover: var(--ismos-surface-raised);
+    --mds-bg-nav-pill-pressed: var(--ismos-surface-raised);
+    --mds-bg-nav-pill-selected: var(--ismos-surface-raised);
+    --mds-border-default: var(--ismos-hairline);
+    --mds-border-subtle: var(--ismos-hairline);
+    --mds-border-translucent: rgba(var(--ismos-hairline-rgb), .5);
+    --mds-text-default: var(--ismos-text);
+    --mds-text-emphasis: var(--ismos-text-heading);
+    --mds-text-subtle: var(--ismos-text-muted);
+    --mds-text-muted: var(--ismos-text-muted);
+    --mds-text-inverse: var(--ismos-ink);
 }
 
 .ismos-mode-dark {

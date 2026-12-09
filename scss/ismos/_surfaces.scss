@@ -51,6 +51,62 @@
     }
 }
 
+// Moodle 5.3 draws the secondary tabs as design system nav pills (.mds-nav-pill: a grey pill and a dot for the
+// current tab) instead of .nav-link, so the rules above no longer reach them. Same look as above. The selectors
+// match Boost's own (secondarynavigation.scss) so that they win. Moodle 5.1 has no nav pills.
+.secondary-navigation .navigation.secondarynav-tabbar {
+    .mds-nav-pill,
+    .mds-nav-pill:visited {
+        background-color: transparent;
+        border-radius: 0;
+        color: var(--ismos-text-muted);
+        text-decoration: none;
+    }
+
+    // The label sets its own font and weight; the tab's own apply.
+    .mds-nav-pill__label {
+        font-family: inherit;
+        font-weight: 500;
+    }
+
+    .mds-nav-pill:hover:not([aria-disabled="true"]),
+    .mds-nav-pill:active:not([aria-disabled="true"]),
+    .mds-nav-pill.dropdown-toggle[aria-expanded="true"] {
+        background-color: transparent;
+        color: var(--ismos-text);
+        text-decoration: underline 2px;
+        text-decoration-color: var(--ismos-hairline);
+        text-underline-offset: 8px;
+    }
+
+    .mds-nav-pill:focus-visible,
+    .mds-nav-pill.dropdown-toggle:focus-visible {
+        outline: 2px solid var(--ismos-focus);
+        outline-offset: -2px;
+    }
+
+    .mds-nav-pill--selected,
+    .mds-nav-pill--selected:visited,
+    .mds-nav-pill--selected:hover:not([aria-disabled="true"]),
+    .mds-nav-pill.active {
+        background-color: transparent;
+        color: var(--ismos-text);
+        text-decoration: underline 2px;
+        text-decoration-color: currentcolor;
+        text-underline-offset: 8px;
+
+        .mds-nav-pill__label {
+            font-weight: 600;
+        }
+    }
+
+    // The underline marks the current tab, so the dot goes.
+    .mds-nav-pill__indicator,
+    .mds-nav-pill.active::before {
+        display: none;
+    }
+}
+
 // Tables: Bootstrap 5 reads these variables for rows, stripes, hover and borders.
 .table,
 .generaltable {
