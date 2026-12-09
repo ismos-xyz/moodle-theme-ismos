@@ -247,7 +247,7 @@ final class core_renderer_test extends \advanced_testcase {
 
     /**
      * The signup page's head, drawn by the login layout above the form: heading, "Already have an account? Log
-     * in", the sign-in buttons with Google first, and the "or with your email" divider.
+     * in", the sign-in buttons (GitHub, Nostr, Google), and the "or with your email" divider.
      */
     public function test_signup_layout_head(): void {
         global $CFG, $PAGE;
@@ -258,19 +258,17 @@ final class core_renderer_test extends \advanced_testcase {
             'loginurl' => $CFG->wwwroot . '/login/index.php',
             'hasidentityproviders' => true,
             'identityproviders' => \theme_ismos\local\identity_providers::ordered([
-                ['name' => 'GitHub', 'url' => 'https://example.com/github'],
                 ['name' => 'Google', 'url' => 'https://example.com/google'],
-            ]),
-            'nostr' => ['url' => $CFG->wwwroot . '/login/index.php', 'iconurl' => 'https://example.com/nostr.svg',
-                'label' => 'Nostr'],
+                ['name' => 'GitHub', 'url' => 'https://example.com/github'],
+            ], ['name' => 'Nostr', 'url' => $CFG->wwwroot . '/login/index.php', 'iconurl' => 'https://example.com/nostr.svg']),
         ]);
         $this->assertStringContainsString('Create your account', $html);
         $this->assertStringContainsString('Already have an account?', $html);
         $this->assertStringContainsString($CFG->wwwroot . '/login/index.php">Log in</a>', $html);
-        $this->assertStringContainsString('Continue with Google', $html);
-        // Google on its own row, then GitHub and Nostr side by side, each with its name.
-        $this->assertLessThan(strpos($html, 'GitHub'), strpos($html, 'Continue with Google'));
-        $this->assertLessThan(strpos($html, 'Nostr'), strpos($html, 'GitHub'));
+        // One button per row: GitHub, then Nostr (a link to the login page here), then Google.
+        $this->assertLessThan(strpos($html, 'Continue with Nostr'), strpos($html, 'Continue with GitHub'));
+        $this->assertLessThan(strpos($html, 'Continue with Google'), strpos($html, 'Continue with Nostr'));
+        $this->assertStringNotContainsString('ismos-nostr-slot', $html);
         $this->assertStringNotContainsString('visually-hidden">Continue with', $html);
         // The light/dark switch is on these pages too.
         $this->assertStringContainsString('data-action="theme_ismos/toggle-darkmode"', $html);
@@ -285,20 +283,42 @@ final class core_renderer_test extends \advanced_testcase {
     }
 
     /**
-     * Sign-in buttons are ordered by use: Google first (wide, "Continue with Google"), then GitHub, then the rest.
+     * Sign-in buttons have a fixed order: GitHub, Nostr, Google, then the rest. All say "Continue with …".
      */
-    public function test_identity_providers_are_ordered_by_use(): void {
+    public function test_identity_providers_have_a_fixed_order(): void {
         $this->ismos_renderer();
         $ordered = \theme_ismos\local\identity_providers::ordered([
             ['name' => 'Moodle.net', 'url' => '#m'],
-            ['name' => 'Github Libreria', 'url' => '#gh'],
             ['name' => 'Google', 'url' => '#g'],
-        ]);
-        $this->assertSame(['Google', 'Github Libreria', 'Moodle.net'], array_column($ordered, 'name'));
-        $this->assertSame([true, false, false], array_column($ordered, 'primary'));
-        $this->assertSame('Continue with Google', $ordered[0]['label']);
-        $this->assertSame('Github Libreria', $ordered[1]['label']);
+            ['name' => 'Github Libreria', 'url' => '#gh'],
+        ], ['name' => 'Nostr', 'slot' => true]);
+        $this->assertSame(['Github Libreria', 'Nostr', 'Google', 'Moodle.net'], array_column($ordered, 'name'));
+        $this->assertSame([false, true, false, false], array_column($ordered, 'slot'));
+        $this->assertSame('Continue with Github Libreria', $ordered[0]['label']);
+        $this->assertSame('Continue with Google', $ordered[2]['label']);
+        // Without Nostr there is no slot.
+        $this->assertSame(['GitHub', 'Google'], array_column(\theme_ismos\local\identity_providers::ordered([
+            ['name' => 'Google', 'url' => '#g'],
+            ['name' => 'GitHub', 'url' => '#gh'],
+        ]), 'name'));
         $this->assertSame([], \theme_ismos\local\identity_providers::ordered([]));
+    }
+
+    /**
+     * On the login page the Nostr slot (where auth_nostr's button is moved to) is between GitHub and Google, and
+     * carries the "Continue with Nostr" label the button gets when it is moved.
+     */
+    public function test_loginform_nostr_slot_is_between_github_and_google(): void {
+        $out = $this->ismos_renderer();
+        $html = $out->render_from_template('core/loginform', [
+            'identityproviders' => \theme_ismos\local\identity_providers::ordered([
+                ['name' => 'Google', 'url' => '#g'],
+                ['name' => 'GitHub', 'url' => '#gh'],
+            ], ['name' => 'Nostr', 'slot' => true]),
+        ]);
+        $this->assertLessThan(strpos($html, 'ismos-nostr-slot'), strpos($html, 'Continue with GitHub'));
+        $this->assertLessThan(strpos($html, 'Continue with Google'), strpos($html, 'ismos-nostr-slot'));
+        $this->assertStringContainsString('data-region="ismos-nostr-slot" data-label="Continue with Nostr"', $html);
     }
 
     /**

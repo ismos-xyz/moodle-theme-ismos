@@ -26,7 +26,7 @@
     * line, haslead, lead, address, wordmark - text of the block
     * output.ismos_darkmode_toggle - the light/dark switch, top right of the form column
     * issignup - the signup page, whose form column starts with its heading, the "Already have an account?" line,
-      the sign-in buttons (identityproviders, nostr) and an "or with your email" divider (loginurl, hasidentityproviders)
+      the sign-in buttons (identityproviders) and an "or with your email" divider (loginurl, hasidentityproviders)
 
     Example context (json):
     {
@@ -104,17 +104,11 @@
                                             <div class="ismos-idps">
                                                 <h2 class="visually-hidden">{{#str}} potentialidps, auth {{/str}}</h2>
                                                 {{#identityproviders}}
-                                                    <a class="btn login-identityprovider-btn{{#primary}} ismos-idp-primary{{/primary}}" href="{{url}}">
+                                                    <a class="btn login-identityprovider-btn" href="{{url}}">
                                                         {{#iconurl}}<img src="{{iconurl}}" alt="" width="20" height="20">{{/iconurl}}
                                                         {{label}}
                                                     </a>
                                                 {{/identityproviders}}
-                                                {{#nostr}}
-                                                    <a class="btn login-identityprovider-btn" href="{{url}}">
-                                                        <img src="{{iconurl}}" alt="" width="20" height="20">
-                                                        {{label}}
-                                                    </a>
-                                                {{/nostr}}
                                             </div>
                                             <div class="login-divider-or ismos-login-or">{{#str}} loginwithemail, theme_ismos {{/str}}</div>
                                         {{/hasidentityproviders}}

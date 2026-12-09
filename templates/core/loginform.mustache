@@ -20,7 +20,7 @@
     Moodle template for the login page.
 
     ISMOS override of core/loginform: the heading and one "New here? Create a free account" line, then the
-    sign-in buttons ("Continue with Google" on its own row, then GitHub and the moved Nostr button side by side), an
+    sign-in buttons (one per row: GitHub, the moved Nostr button, Google), an
     "or with your email" divider, the email and password form with "Forgot it?" next to the password label (the
     show/hide button is the login layout's), and guest access as a quiet text link. The site logo and the cookies notice are not
     shown: the ISMOS layout carries the mark.
@@ -37,7 +37,8 @@
     * forgotpasswordurl - Forgot password url,
     * hasidentityproviders - Flag, set to true to hide identity providers,
     * hasinstructions - Flag, set to true to show instructions,
-    * identityproviders - List of identity providers, ordered, each with label and primary (theme renderer),
+    * identityproviders - List of sign-in buttons, ordered, each with label; the one with slot is the place for
+      auth_nostr's button (theme renderer),
     * instructions - Instructions,
     * instructionsformat - Format of instructions,
     * loginurl - Login url,
@@ -128,15 +129,20 @@
     <div class="ismos-idps" data-region="ismos-idps">
         <h2 class="visually-hidden">{{#str}} potentialidps, auth {{/str}}</h2>
         {{#identityproviders}}
-            <a class="btn login-identityprovider-btn{{#primary}} ismos-idp-primary{{/primary}}" href="{{url}}">
-                {{#iconurl}}
-                    <img src="{{iconurl}}" alt="" width="20" height="20">
-                {{/iconurl}}
-                {{label}}
-            </a>
+            {{#slot}}
+                {{! auth_nostr injects its button after the login form; the script below moves it here, to its row, and
+                    gives it the "Continue with …" label of the other buttons. }}
+                <div class="ismos-idp-slot" data-region="ismos-nostr-slot" data-label="{{label}}"></div>
+            {{/slot}}
+            {{^slot}}
+                <a class="btn login-identityprovider-btn" href="{{url}}">
+                    {{#iconurl}}
+                        <img src="{{iconurl}}" alt="" width="20" height="20">
+                    {{/iconurl}}
+                    {{label}}
+                </a>
+            {{/slot}}
         {{/identityproviders}}
-        {{! auth_nostr injects its button after the login form; the script below moves it here, into the row. }}
-        <div class="ismos-idp-slot" data-region="ismos-nostr-slot"></div>
     </div>
     {{#showloginform}}
         <div class="login-divider-or ismos-login-or">{{#str}} loginwithemail, theme_ismos {{/str}}</div>
@@ -230,7 +236,8 @@
             }, 500);
         }
     });
-    {{! Move auth_nostr's button, injected after the login form, into the sign-in row so the reading order matches. }}
+    {{! Move auth_nostr's button, injected after the login form, into its row of the sign-in buttons so the reading order
+        matches, and label it like the others (its own label is the bare "Nostr"). }}
     (function() {
         const slot = document.querySelector('[data-region="ismos-nostr-slot"]');
         const form = document.querySelector('.loginform');
@@ -239,8 +246,13 @@
         }
         const move = function() {
             const nostr = form.querySelector(':scope > .auth-nostr-wrapper');
-            if (nostr) {
-                slot.appendChild(nostr);
+            if (!nostr) {
+                return;
+            }
+            slot.appendChild(nostr);
+            const label = nostr.querySelector('#auth-nostr-btn')?.lastChild;
+            if (slot.dataset.label && label?.nodeType === Node.TEXT_NODE) {
+                label.textContent = ' ' + slot.dataset.label;
             }
         };
         move();

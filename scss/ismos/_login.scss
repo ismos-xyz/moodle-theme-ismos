@@ -355,20 +355,16 @@
     text-align: start;
 }
 
-// Sign-in buttons (login and signup): the first provider (Google) is wide, the rest share rows of two. On the login
-// page auth_nostr's button is moved into the slot by the login template, so it sits in the row too.
+// Sign-in buttons (login and signup): one per row, in the order of identity_providers. On the login page
+// auth_nostr's button is moved into the slot by the login template, so it has its row too.
 .ismos-login__form .ismos-idps {
     display: grid;
     gap: 10px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     margin-block-end: 20px;
 
     .login-identityprovider-btn {
         margin: 0 !important; // stylelint-disable-line declaration-no-important
-    }
-
-    .ismos-idp-primary {
-        grid-column: 1 / -1;
     }
 
     // Nothing to show (no providers, Nostr off): the row and the divider after it go.
@@ -384,7 +380,7 @@
         display: none;
     }
 
-    // auth_nostr's own "or" and spacing are not needed inside the row; its status line follows the button.
+    // auth_nostr's own "or" and spacing are not needed in its row; its status line follows the button.
     .auth-nostr-wrapper {
         margin: 0 !important; // stylelint-disable-line declaration-no-important
     }

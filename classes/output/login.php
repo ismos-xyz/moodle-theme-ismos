@@ -46,13 +46,7 @@ class login implements \renderable, \templatable {
             $loginurl = (new \moodle_url('/login/index.php'))->out(false);
             $data['loginurl'] = $loginurl;
             $data['identityproviders'] = \theme_ismos\local\identity_providers::for_page($output);
-            // auth_nostr signs in (and creates the account) from the login page only, so here it links there.
-            $data['nostr'] = is_enabled_auth('nostr') ? [
-                'url' => $loginurl,
-                'iconurl' => $output->image_url('nostr', 'auth_nostr')->out(false),
-                'label' => get_string('provider_name', 'auth_nostr'),
-            ] : false;
-            $data['hasidentityproviders'] = !empty($data['identityproviders']) || !empty($data['nostr']);
+            $data['hasidentityproviders'] = !empty($data['identityproviders']);
         }
         return $data;
     }
