@@ -222,7 +222,7 @@ final class login_layout_test extends \advanced_testcase {
             'sitename' => 'ISMOS',
             'showloginform' => true,
             'hasidentityproviders' => true,
-            'identityproviders' => [['url' => '#', 'name' => 'Provider', 'label' => 'Continue with Provider', 'primary' => true]],
+            'identityproviders' => [['url' => '#', 'name' => 'Provider', 'label' => 'Continue with Provider']],
         ]);
         $this->assertStringContainsString('login-divider-or', $html);
         $this->assertStringContainsString('or with your email', $html);

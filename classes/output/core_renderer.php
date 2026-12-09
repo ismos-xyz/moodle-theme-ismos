@@ -65,7 +65,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * The login form, with the sign-in buttons in the order students use them (see identity_providers).
+     * The login form, with the sign-in buttons in the theme's order (see identity_providers).
      *
      * @param \core_auth\output\login $form
      * @return string
@@ -77,7 +77,9 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $context->errorformatted = $this->error_text($context->error);
         $context->sitename = format_string($SITE->fullname, true,
             ['context' => \context_course::instance(SITEID), 'escape' => false]);
-        $context->identityproviders = \theme_ismos\local\identity_providers::ordered($context->identityproviders);
+        // auth_nostr adds its button to this page with JavaScript: it gets a slot at its place in the order.
+        $context->identityproviders = \theme_ismos\local\identity_providers::ordered($context->identityproviders,
+            is_enabled_auth('nostr') ? ['slot' => true] : null);
         return $this->render_from_template('core/loginform', $context);
     }
 

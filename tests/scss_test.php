@@ -59,9 +59,9 @@ final class scss_test extends \advanced_testcase {
         $this->assertDoesNotMatchRegularExpression('/#auth-nostr-btn\.btn\{/', $flat);
         $this->assertMatchesRegularExpression('/\.ismos-login__form\.login-container\.login-identityprovider-btn,[^{]*\.login-identityproviders\.login-identityprovider-btn\{' .
             '[^}]*border:2pxsolidvar\(--ismos-text\)[^}]*font-size:15px/', $flat);
-        // Sign-in buttons: Google on its own row, the rest (Nostr moved into the row) two per row, each with its name.
-        $this->assertMatchesRegularExpression('/\.ismos-login__form\.ismos-idps\{[^}]*display:grid[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/', $flat);
-        $this->assertMatchesRegularExpression('/\.ismos-login__form\.ismos-idps\.ismos-idp-primary\{grid-column:1\/-1/', $flat);
+        // Sign-in buttons: one per row (Nostr moved into its own).
+        $this->assertMatchesRegularExpression('/\.ismos-login__form\.ismos-idps\{[^}]*display:grid[^}]*grid-template-columns:minmax\(0,1fr\)/', $flat);
+        $this->assertStringNotContainsString('ismos-idp-primary', $flat);
         // Focused links: no Boost grey box (it showed after every click); keyboard focus keeps the 2 px ring.
         $this->assertMatchesRegularExpression('/a:not\(\[class\]\)\.focus,[^{]*a:not\(\[class\]\):focus[^{]*\{background-color:(transparent|#fff0);box-shadow:none/', $flat);
         $this->assertMatchesRegularExpression('/a:not\(\[class\]\):focus-visible[^{]*\{outline:2pxsolidvar\(--ismos-focus\)/', $flat);
