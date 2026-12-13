@@ -49,18 +49,56 @@
     outline-color: var(--ismos-on-block);
 }
 
-.ismos-login__brand,
-.ismos-login__brand:hover {
+// The way back to the ISMOS site, above the mark: people reach these pages straight from there.
+.ismos-login__back,
+.ismos-login__back:hover {
     align-items: center;
     color: var(--ismos-on-block);
+    display: inline-flex;
+    font-size: 15px;
+    gap: 8px;
+    margin-block: -12px 12px;
+    min-block-size: 44px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+// The mark and the wordmark lead to the ISMOS site, "Campus" to the campus home, as in the top bar.
+.ismos-login__brand {
+    align-items: center;
     display: flex;
+
+    a,
+    a:hover {
+        align-items: center;
+        color: var(--ismos-on-block);
+        display: inline-flex;
+        line-height: 1;
+        min-block-size: 44px;
+        text-decoration: none;
+    }
+}
+
+.ismos-login__brand-site {
     font-family: var(--ismos-font-brand);
     font-size: 24px;
     font-weight: 500;
     gap: 12px;
     letter-spacing: .04em;
-    line-height: 1;
-    text-decoration: none;
+}
+
+.ismos-login__brand-campus {
+    font-size: 18px;
+    font-weight: 500;
+
+    &::before {
+        background-color: currentcolor;
+        block-size: 24px;
+        content: "";
+        inline-size: 1px;
+        margin-inline: 14px;
+        opacity: .5;
+    }
 }
 
 .ismos-login__line {

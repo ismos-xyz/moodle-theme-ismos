@@ -27,7 +27,7 @@ upgrade.
 | `core/email_html` | `lib/templates/email_html.mustache` | Branded HTML email frame (table layout, inline styles, ISMOS wordmark, address footer) around `{{{body}}}`. Email clients ignore the theme CSS, so it is all inline. |
 | `core_payment/gateway` | `payment/templates/gateway.mustache` | Gateway choice as an ISMOS option row (radio, icon badge, name, description) instead of Bootstrap's `bg-light border` card. Keeps the `payby` radio and `data-*` attributes the payment JS reads. |
 | `enrol_fee/enrol_page` | `enrol/fee/templates/enrol_page.mustache` | Shows the cost and, when given, the gateway badge and name. Depends on the team's change in `public/enrol/fee/classes/plugin.php` (commit 76c357e) that passes the gateway data to the template. |
-| `theme_boost/navbar` | `theme/boost/templates/navbar.mustache` | Ink top bar: mark and wordmark brand, language menu always visible, dark mode toggle. Same user menu, notification popovers and edit switch. |
+| `theme_boost/navbar` | `theme/boost/templates/navbar.mustache` | Ink top bar: mark and wordmark brand (a link to ismos.xyz) and "Campus" (a link to the campus home; the menu's own Home item, renamed, where the menu shows), language menu always visible, dark mode toggle. Same user menu, notification popovers and edit switch. |
 | `theme_boost/footer` | `theme/boost/templates/footer.mustache` | Static Ink footer (mark, address, language menu, links) instead of Boost's footer popover. Keeps the footer output hooks (doc link, support links, `standard_footer_html`). |
 
 The theme's own templates (not overrides): `login` and `frontpage` (page shells, used by

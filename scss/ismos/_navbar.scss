@@ -45,6 +45,12 @@
         block-size: auto;
         border: 0;
     }
+
+    // The primary menu keeps Boost's height: core/moremenu folds the links that do not fit into "More" only when the
+    // list is taller than this box. With an automatic height the box grows with the list and the links wrap instead.
+    .primary-navigation .moremenu {
+        block-size: $moremenu-height;
+    }
 }
 
 // Bell and messages: inline line icons, the same style as the dark mode toggle and the rewards mark.
@@ -76,9 +82,46 @@
 }
 
 // Wordmark: the placed mark and the word, Bricolage Grotesque 500, 0.04em. Ink mark on the light bar,
-// Paper mark in Hacker mode.
+// Paper mark in Hacker mode. They lead to the ISMOS site; "Campus", after a hairline, leads to the campus home.
 .ismos-wordmark {
     gap: 8px;
+
+    // The two links bring their own spacing; the maintenance page has the mark and the word alone.
+    &:has(.ismos-wordmark-site) {
+        gap: 0;
+    }
+
+    .ismos-wordmark-site,
+    .ismos-wordmark-campus {
+        align-items: center;
+        display: inline-flex;
+        min-block-size: 44px;
+    }
+
+    .ismos-wordmark-site {
+        gap: 8px;
+    }
+
+    .ismos-wordmark-campus {
+        font-family: var(--ismos-font-sans);
+        font-size: 16.5px;
+        font-weight: 500;
+
+        &::before {
+            background-color: var(--ismos-hairline);
+            block-size: 20px;
+            content: "";
+            inline-size: 1px;
+            margin-inline: 12px;
+        }
+    }
+
+    .ismos-wordmark-site:hover .ismos-wordmark-text,
+    .ismos-wordmark-campus:hover {
+        text-decoration: underline 2px;
+        text-decoration-color: var(--ismos-hairline);
+        text-underline-offset: 8px;
+    }
 
     .ismos-mark {
         display: block;
@@ -448,6 +491,34 @@
     &:focus {
         background-color: var(--ismos-nav-hover);
         color: var(--ismos-text);
+    }
+}
+
+// Next to the menu, "Campus" is the menu's own first item (Home), so it is there once and is underlined on the campus
+// home. The wordmark keeps the hairline before it. Without that item the wordmark's own link stays.
+@media (min-width: 768px) {
+    .ismos-wordmark:has(+ .primary-navigation [data-key="home"]) {
+        margin-inline-end: 0 !important; // stylelint-disable-line declaration-no-important
+
+        &::after {
+            background-color: var(--ismos-hairline);
+            block-size: 20px;
+            content: "";
+            inline-size: 1px;
+            margin-inline: 12px 4px; // The menu link brings the other 8 px.
+        }
+
+        .ismos-wordmark-campus {
+            display: none;
+        }
+    }
+}
+
+// Where the menu folds behind the toggler, a logged-in bar has no room for "Campus" beside its icons: the drawer has
+// the link to the campus home.
+@media (max-width: 767.98px) {
+    body:not(.notloggedin) .ismos-wordmark .ismos-wordmark-campus {
+        display: none;
     }
 }
 

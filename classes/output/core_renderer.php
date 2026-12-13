@@ -47,6 +47,15 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * Returns the home of the ISMOS site in the visitor's language, for the links that leave the campus.
+     *
+     * @return string
+     */
+    public function get_ismos_site_url(): string {
+        return \theme_ismos\local\site::url();
+    }
+
+    /**
      * The page header with the title, the context and the actions. The course catalogue and its search print their own
      * heading, so core's (the site name and a settings menu) is left out there.
      *

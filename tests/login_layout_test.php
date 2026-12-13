@@ -214,6 +214,26 @@ final class login_layout_test extends \advanced_testcase {
     }
 
     /**
+     * People reach login and signup straight from the ISMOS site: the block has the way back, first and in this tab.
+     */
+    public function test_login_layout_leads_back_to_the_ismos_site(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setup_page();
+        $html = $this->render('theme_ismos/login', [
+            'output' => new \theme_ismos\output\core_renderer($PAGE, RENDERER_TARGET_GENERAL),
+            'bodyattributes' => '',
+            'line' => 'x',
+            'wordmark' => 'ISMOS',
+            'address' => 'ISMOS.XYZ',
+        ]);
+        $this->assertMatchesRegularExpression('~<a class="ismos-login__back" href="https://ismos\.xyz/en">\s*' .
+            '<span aria-hidden="true">←</span>\s*Back to ismos\.xyz\s*</a>~u', $html);
+        $this->assertStringContainsString('<a class="ismos-login__brand-site" href="https://ismos.xyz/en"', $html);
+        $this->assertMatchesRegularExpression('~<a class="ismos-login__brand-campus"[^>]*>Campus</a>~', $html);
+    }
+
+    /**
      * The "or" divider is plain text, not a separator role (which would hide the word).
      */
     public function test_or_divider_has_no_separator_role(): void {

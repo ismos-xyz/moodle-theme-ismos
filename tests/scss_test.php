@@ -94,6 +94,13 @@ final class scss_test extends \advanced_testcase {
         // The more menu has no box over the hairline.
         $this->assertMatchesRegularExpression('/\.navbar\.fixed-top\.ismos-navbar\.moremenu,[^{]*\{[^}]*' .
             'background-color:(?:transparent|#fff0)!important;block-size:auto;border:0/', $flat);
+        // The primary menu has a fixed height, or core/moremenu never folds the links that do not fit.
+        $this->assertMatchesRegularExpression('/\.ismos-navbar\.primary-navigation\.moremenu\{block-size:\d+px\}/', $flat);
+        // The bar shows "Campus" once: the wordmark's link gives way to the menu's Home item.
+        $this->assertStringContainsString(
+            '.ismos-wordmark:has(+.primary-navigation[data-key="home"]).ismos-wordmark-campus{display:none}',
+            $flat
+        );
         // Hover: underline in the hairline colour, no background box.
         $this->assertMatchesRegularExpression('/\.navigation\.nav-link:hover,[^{]*\{background-color:#fff0;color:var\(--ismos-text\);' .
             'text-decoration:underline2px;text-decoration-color:var\(--ismos-hairline\)/', $flat);

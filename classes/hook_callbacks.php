@@ -19,6 +19,7 @@ namespace theme_ismos;
 use core\hook\navigation\primary_extend;
 use core\hook\output\before_http_headers;
 use theme_ismos\local\catalogue;
+use theme_ismos\local\site;
 
 /**
  * Hook callbacks for theme_ismos.
@@ -31,8 +32,13 @@ class hook_callbacks {
     /** Key of the catalogue item in the primary navigation. */
     public const COURSES_KEY = 'ismoscourses';
 
+    /** Key of the link to the ISMOS site in the primary navigation. */
+    public const SITE_KEY = 'ismossite';
+
     /**
      * Put "Courses" (the catalogue) right after Home, and make it the current item on the catalogue and course search.
+     * Home is called "Campus": the bar sets it right after the ISMOS wordmark, so the two read as one name. The last item
+     * leads back to the ISMOS site, where many visitors come from.
      *
      * Only on the ISMOS theme: another theme keeps Moodle's navigation unchanged.
      *
@@ -55,6 +61,17 @@ class hook_callbacks {
             }
         }
         $primary->add_node($node, $before);
+        if ($home = $primary->find('home', null)) {
+            $home->text = get_string('campus', 'theme_ismos');
+            $home->title = get_string('campushome', 'theme_ismos');
+        }
+        $primary->add_node(\navigation_node::create(
+            get_string('gotosite', 'theme_ismos'),
+            new \moodle_url(site::url()),
+            \navigation_node::TYPE_CUSTOM,
+            null,
+            self::SITE_KEY
+        ));
         if (preg_match('/^course-(index|search)/', (string) $PAGE->pagetype)) {
             $PAGE->set_primary_active_tab(self::COURSES_KEY);
         }
