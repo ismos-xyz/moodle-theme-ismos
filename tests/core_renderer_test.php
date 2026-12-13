@@ -208,6 +208,16 @@ final class core_renderer_test extends \advanced_testcase {
         ]);
         $this->assertStringContainsString('ismos-wordmark-text">ISMOS<', $html);
         $this->assertStringContainsString('alt="" aria-hidden="true"', $html);
+        // The wordmark leads to the ISMOS site and "Campus" to the campus home, both in this tab.
+        $this->assertMatchesRegularExpression(
+            '~<a href="https://ismos\.xyz/en" class="ismos-wordmark-site[^>]*title="Go to ismos\.xyz"~',
+            $html
+        );
+        $this->assertMatchesRegularExpression(
+            '~<a href="' . preg_quote($CFG->wwwroot, '~') . '" class="ismos-wordmark-campus[^>]*>Campus</a>~',
+            $html
+        );
+        $this->assertStringNotContainsString('target="_blank"', $html);
         $this->assertStringContainsString('ismos-mark-paper.svg', $html);
         $this->assertStringContainsString('ismos-mark-ink.svg', $html);
         // No stray template text (a broken Mustache comment leaks its example context into the bar).

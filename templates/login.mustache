@@ -17,7 +17,7 @@
 {{!
     @template theme_ismos/login
 
-    ISMOS login and signup page: Mauveine block (mark, wordmark, line) and the form column.
+    ISMOS login and signup page: Mauveine block (link back to the ISMOS site, mark, wordmark, line) and the form column.
 
     Context variables required for this template:
     * output - The core renderer for the page
@@ -71,10 +71,18 @@
     <div class="ismos-login">
         <div class="ismos-login__block">
             <div class="ismos-login__block-inner">
-                <a class="ismos-login__brand" href="{{{ config.homeurl }}}">
-                    <img src="{{{ output.get_ismos_mark_url }}}" width="32" height="32" alt="" aria-hidden="true">
-                    <span>{{wordmark}}</span>
-                </a>
+                <div class="ismos-login__top">
+                    <a class="ismos-login__back" href="{{{ output.get_ismos_site_url }}}">
+                        <span aria-hidden="true">←</span> {{#str}} backtosite, theme_ismos {{/str}}
+                    </a>
+                    <div class="ismos-login__brand">
+                        <a class="ismos-login__brand-site" href="{{{ output.get_ismos_site_url }}}" title="{{#str}} gotosite, theme_ismos {{/str}}">
+                            <img src="{{{ output.get_ismos_mark_url }}}" width="32" height="32" alt="" aria-hidden="true">
+                            <span>{{wordmark}}</span>
+                        </a>
+                        <a class="ismos-login__brand-campus" href="{{{ config.homeurl }}}" title="{{#str}} campushome, theme_ismos {{/str}}">{{#str}} campus, theme_ismos {{/str}}</a>
+                    </div>
+                </div>
                 <div class="ismos-login__message">
                     <p class="ismos-login__line">{{line}}</p>
                     {{#haslead}}

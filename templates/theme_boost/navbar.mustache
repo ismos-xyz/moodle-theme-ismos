@@ -18,8 +18,9 @@
 
     @template theme_boost/navbar
 
-    ISMOS override: light top bar (Ink in Hacker mode) with the mark and wordmark, a divider, the language code menu,
-    the plugin icons, the dark mode toggle and the user menu.
+    ISMOS override: light top bar (Ink in Hacker mode) with the mark and wordmark (a link to the ISMOS site), "Campus" (a
+    link to the campus home, which the menu's first item replaces where the menu shows), the language code menu, the
+    plugin icons, the dark mode toggle and the user menu.
 
     This template renders the top navbar.
 
@@ -65,11 +66,14 @@
             <span class="visually-hidden">{{#str}}sidepanel, core{{/str}}</span>
         </button>
 
-        <a href="{{{ config.homeurl }}}" class="navbar-brand ismos-wordmark d-flex align-items-center m-0 me-4 p-0 aabtn">
-            <img src="{{{ output.get_ismos_mark_url }}}" class="ismos-mark ismos-mark-paper" width="20" height="20" alt="" aria-hidden="true">
-            <img src="{{{ output.get_ismos_mark_url_ink }}}" class="ismos-mark ismos-mark-ink" width="20" height="20" alt="" aria-hidden="true">
-            <span class="ismos-wordmark-text">{{#str}}wordmark, theme_ismos{{/str}}</span>
-        </a>
+        <div class="navbar-brand ismos-wordmark d-flex align-items-center m-0 me-4 p-0">
+            <a href="{{{ output.get_ismos_site_url }}}" class="ismos-wordmark-site aabtn" title="{{#str}}gotosite, theme_ismos{{/str}}">
+                <img src="{{{ output.get_ismos_mark_url }}}" class="ismos-mark ismos-mark-paper" width="20" height="20" alt="" aria-hidden="true">
+                <img src="{{{ output.get_ismos_mark_url_ink }}}" class="ismos-mark ismos-mark-ink" width="20" height="20" alt="" aria-hidden="true">
+                <span class="ismos-wordmark-text">{{#str}}wordmark, theme_ismos{{/str}}</span>
+            </a>
+            <a href="{{{ config.homeurl }}}" class="ismos-wordmark-campus aabtn" title="{{#str}}campushome, theme_ismos{{/str}}">{{#str}}campus, theme_ismos{{/str}}</a>
+        </div>
         {{#primarymoremenu}}
             <div class="primary-navigation">
                 {{> core/moremenu}}
