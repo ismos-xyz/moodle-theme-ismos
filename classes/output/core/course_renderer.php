@@ -253,6 +253,45 @@ class course_renderer extends \core_course_renderer {
     }
 
     /**
+     * The available courses list, which the landing page replaces. Core would build a card for every course
+     * (about 19 queries each) and frontpage_part() would then throw the markup away, so it is not built.
+     *
+     * @return string
+     */
+    public function frontpage_available_courses() {
+        if ($this->page->pagetype === 'site-index') {
+            return '';
+        }
+        return parent::frontpage_available_courses();
+    }
+
+    /**
+     * The course and category tree, which the landing page replaces. Not built on the front page, see
+     * frontpage_available_courses().
+     *
+     * @return string
+     */
+    public function frontpage_combo_list() {
+        if ($this->page->pagetype === 'site-index') {
+            return '';
+        }
+        return parent::frontpage_combo_list();
+    }
+
+    /**
+     * The category names list, which the landing page replaces. Not built on the front page, see
+     * frontpage_available_courses().
+     *
+     * @return string
+     */
+    public function frontpage_categories_list() {
+        if ($this->page->pagetype === 'site-index') {
+            return '';
+        }
+        return parent::frontpage_categories_list();
+    }
+
+    /**
      * Course search form; on the front page it is a part like the others, with a label and an h2.
      *
      * @param string $value

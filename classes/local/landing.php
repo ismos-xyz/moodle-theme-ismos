@@ -64,13 +64,20 @@ final class landing {
         if ($this->courses !== null) {
             return $this->courses;
         }
-        $sql = "SELECT c.id, c.category, c.fullname, c.summary, c.summaryformat, c.startdate, c.lang, cc.path, cc.name AS catname
+        // The course contexts come in the same query: format_string() and the cards ask for one per course, and
+        // each would cost a query of its own.
+        $ctxfields = \context_helper::get_preload_record_columns_sql('ctx');
+        $sql = "SELECT c.id, c.category, c.fullname, c.summary, c.summaryformat, c.startdate, c.lang, cc.path, cc.name AS catname,
+                       $ctxfields
                   FROM {course} c
                   JOIN {course_categories} cc ON cc.id = c.category
+             LEFT JOIN {context} ctx ON ctx.instanceid = c.id AND ctx.contextlevel = :ctxlevel
                  WHERE c.id <> :site AND c.visible = 1 AND cc.visible = 1
               ORDER BY c.startdate ASC, c.id ASC";
         $this->courses = [];
-        foreach ($DB->get_records_sql($sql, ['site' => $SITE->id]) as $course) {
+        $records = $DB->get_records_sql($sql, ['site' => $SITE->id, 'ctxlevel' => CONTEXT_COURSE]);
+        foreach ($records as $course) {
+            \context_helper::preload_from_record($course);
             $parts = array_values(array_filter(explode('/', $course->path)));
             $course->topid = (int) ($parts[0] ?? $course->category);
             $course->code = self::language_code((string) $course->lang);
