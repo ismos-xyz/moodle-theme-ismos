@@ -338,6 +338,8 @@ final class course_card_test extends \advanced_testcase {
             $withcover[] = $course;
         }
         $plain = $this->getDataGenerator()->create_course(['fullname' => 'Plain']);
+        // The front page does not build this listing (the landing page replaces it), so render it as another page.
+        $PAGE->set_pagetype('course-index');
         $html = $PAGE->get_renderer('core', 'course')->frontpage_available_courses();
         $this->assertSame(2, substr_count($html, 'ismos-card__cover'));
         $this->assertSame(1, substr_count($html, 'fetchpriority="high"'));
@@ -349,6 +351,7 @@ final class course_card_test extends \advanced_testcase {
     public function test_listing_renders_cards_in_courses_container(): void {
         $course = $this->getDataGenerator()->create_course(['fullname' => 'Listed course']);
         global $PAGE;
+        $PAGE->set_pagetype('course-index');
         $courserenderer = $PAGE->get_renderer('core', 'course');
         $this->assertInstanceOf(\theme_ismos\output\core\course_renderer::class, $courserenderer);
         $html = $courserenderer->frontpage_available_courses();
@@ -357,5 +360,17 @@ final class course_card_test extends \advanced_testcase {
         $this->assertStringContainsString('data-courseid="' . $course->id . '"', $html);
         $this->assertStringContainsString('ismos-card', $html);
         $this->assertStringContainsString('Listed course', $html);
+    }
+
+    public function test_front_page_does_not_build_the_parts_the_landing_page_replaces(): void {
+        global $PAGE, $DB;
+        $this->getDataGenerator()->create_course(['fullname' => 'Listed course']);
+        $PAGE->set_pagetype('site-index');
+        $courserenderer = $PAGE->get_renderer('core', 'course');
+        $reads = $DB->perf_get_reads();
+        $this->assertSame('', $courserenderer->frontpage_available_courses());
+        $this->assertSame('', $courserenderer->frontpage_combo_list());
+        $this->assertSame('', $courserenderer->frontpage_categories_list());
+        $this->assertSame($reads, $DB->perf_get_reads(), 'No card is built, so no query runs.');
     }
 }
